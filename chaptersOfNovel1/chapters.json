@@ -1,0 +1,33 @@
+[
+    {
+        "volume": 1,
+        "volumeTitle": "活化军团",
+        "volumeDescription": "待定，未开发。",
+        "chapters": [
+            {
+                "id": 1,
+                "number": "第一章",
+                "title": "回归",
+                "file": "volume1/001.md"
+            },
+            {
+                "id": 2,
+                "number": "第二章",
+                "title": "第一基地",
+                "file": "volume1/002.md"
+            },
+            {
+                "id": 3,
+                "number": "第三章",
+                "title": "三方制衡",
+                "file": "volume1/003.md"
+            },
+            {
+                "id": 4,
+                "number": "第四章",
+                "title": "异能之下第一人",
+                "file": "volume1/004.md"
+            }
+        ]
+    }
+]
