@@ -1,0 +1,480 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 90vh;
+}
+
+/* 头部 */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+/* 导航 */
+.breadcrumb {
+    padding: 15px 30px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95em;
+}
+
+.breadcrumb a {
+    color: #667eea;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb span {
+    margin: 0 10px;
+    color: #999;
+}
+
+/* 主内容区 */
+main {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* 小说列表网格 */
+.novels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.novel-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.novel-card:hover {
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    transform: translateY(-5px);
+    border-color: #667eea;
+}
+
+.novel-icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.novel-card h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.novel-card p {
+    color: #666;
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+
+.chapter-count {
+    margin-top: 15px;
+    color: #999;
+    font-size: 0.85em;
+}
+
+/* 支持图片格式封面 */
+.novel-cover-img {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* 目录页面（新布局） */
+.toc-container {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+}
+
+.toc-left {
+    flex-shrink: 0;
+}
+
+.toc-cover {
+    width: 300px;
+    height: 400px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+}
+
+.toc-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-emoji {
+    font-size: 6em;
+    text-align: center;
+}
+
+.toc-right {
+    flex: 1;
+    min-width: 300px;
+}
+
+.novel-title-toc {
+    font-size: 2em;
+    color: #333;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 15px;
+}
+
+.novel-description-toc {
+    font-size: 1em;
+    color: #666;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.chapters-title {
+    font-size: 1.5em;
+    color: #333;
+    margin: 30px 0 20px 0;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+/* 垂直排列的分卷和章节目录 */
+.chapters-list-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.volume-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.volume-title {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.volume-title:hover {
+    background: linear-gradient(135deg, #5568d3 0%, #6b3a8f 100%);
+}
+
+.volume-toggle {
+    display: inline-block;
+    min-width: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.volume-name {
+    flex: 1;
+}
+
+.chapters-in-volume {
+    padding: 10px 0;
+    background: #f9f9f9;
+}
+
+.chapter-item-vertical {
+    padding: 12px 30px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.chapter-item-vertical:hover {
+    background: #f0f0f0;
+    border-left-color: #667eea;
+    padding-left: 35px;
+}
+
+.chapter-item-vertical span {
+    font-size: 0.95em;
+}
+
+/* 分卷简介样式 */
+.volume-description {
+    background: #f0f8ff;
+    border-left: 4px solid #667eea;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-style: italic;
+}
+
+.volume-description p {
+    margin: 0 0 8px 0;
+    line-height: 1.6;
+}
+
+.volume-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* 目录列表 */
+.chapters-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.chapter-item {
+    background: white;
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.chapter-item:hover {
+    background: #f5f5f5;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+/* 章节阅读页面 */
+.chapter-reader {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.chapter-title {
+    text-align: center;
+    color: #333;
+    font-size: 2em;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 20px;
+}
+
+.chapter-content {
+    background: #fafafa;
+    padding: 30px;
+    border-radius: 8px;
+    line-height: 2;
+    font-size: 1.05em;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+.chapter-content p {
+    margin-bottom: 20px;
+    text-indent: 2em;
+}
+
+/* 导航按钮 */
+.chapter-nav {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-button {
+    flex: 1;
+    min-width: 140px;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.nav-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.nav-button.prev {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.nav-button.toc {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.nav-button.next {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 页面切换动画 */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 返回按钮 */
+.back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: #764ba2;
+}
+
+/* 目录标题 */
+.toc-title {
+    text-align: center;
+    color: #333;
+    font-size: 2em;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 20px;
+}
+
+/* 页脚 */
+footer {
+    background: #f5f5f5;
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 0.9em;
+    border-top: 1px solid #ddd;
+    margin-top: auto;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .novels-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .toc-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .toc-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+    }
+
+    .chapters-list {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-content {
+        padding: 20px;
+        font-size: 1em;
+    }
+
+    .chapter-nav {
+        flex-direction: column;
+    }
+
+    .nav-button {
+        width: 100%;
+    }
+}
